@@ -1,5 +1,4 @@
 
-import os
 
 file_path = 'G:\\My Drive\\git\\gpsworkshop-1\\quiz.html'
 
