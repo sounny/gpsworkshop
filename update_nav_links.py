@@ -2,7 +2,7 @@
 import os
 import re
 
-directory = r'G:\My Drive\git\gpsworkshop-1'
+directory = os.path.dirname(os.path.abspath(__file__))
 files = [f for f in os.listdir(directory) if f.endswith('.html')]
 
 # Navigation Menu Update
@@ -16,8 +16,6 @@ for filename in files:
     # 1. Add Gallery/Memories to Navbar if missing
     if 'gallery.html' not in content:
         # Regex to find the last <li> inside <ul class="nav-menu">
-        # This is a simple approach, looking for the closing </ul> of the menu
-        # We assume standard formatting like the index.html we saw
         nav_pattern = re.compile(r'(<ul class="nav-menu">.*?)(</ul>)', re.DOTALL)
         
         def add_nav_item(match):
@@ -33,17 +31,13 @@ for filename in files:
     # 2. Fix Quiz Page Specifics
     if filename == 'quiz.html':
         # Fix the corrupted arrows
-        # Previous fix might have left "&larr;’" or "â†"
-        # We saw "&larr;  " and "Back to Home &larr;’"
         new_content = new_content.replace("&larr;’", "&rarr;") # Fix broken right arrow
         new_content = new_content.replace("&larr;  ", "&larr; ") # Fix extra space if any
         new_content = new_content.replace("â†", "&larr;") 
         new_content = new_content.replace("â†’", "&rarr;")
         
         # Replace "Back to Home" with "Memories"
-        # Only target the specific link at the bottom
         # <a href="index.html" class="nav-btn next">Back to Home &rarr;</a>
-        # Regex to capture the href and text
         quiz_next_pattern = re.compile(r'<a href="index\.html" class="nav-btn next">[^<]+</a>')
         new_content = quiz_next_pattern.sub(r'<a href="gallery.html" class="nav-btn next">Memories &rarr;</a>', new_content)
 
