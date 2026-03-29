@@ -2,8 +2,6 @@
 # -*- coding: utf-8 -*-
 """Fix encoding issues in quiz.html"""
 
-import os
-
 file_path = r'g:\My Drive\git\gpsworkshop\quiz.html'
 
 # Read the file with explicit UTF-8 encoding
@@ -18,7 +16,7 @@ replacements = {
     'âœ…': '✅',
     'âŒ': '❌',
     'â†': '←',
-    'â†'': '→',
+    "â†'": '→',
     'â€¢': '•',
     'â¤ï¸': '❤️',
     'Â°': '°',
