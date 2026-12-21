@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mobile navigation toggle
     const navToggle = document.querySelector('.nav-toggle');
     const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-menu a');
 
     if (navToggle) {
         navToggle.addEventListener('click', function() {
@@ -12,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Close menu when clicking a link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
+    navLinks.forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
         });
@@ -57,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Add active state to current page in navigation
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-menu a').forEach(link => {
+    navLinks.forEach(link => {
         const linkPage = link.getAttribute('href');
         if (linkPage === currentPage) {
             link.classList.add('active');
